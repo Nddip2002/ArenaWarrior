@@ -1,3 +1,35 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+override.cfg
+*.translation
+
+# Auto-extracted embedded glTF textures (already embedded inside Thompson.glb)
+Thompson_Weapon_*.png
+Thompson_Weapon_*.png.import
+
+# Export & build artifacts
+build/
+builds/
+export/
+exports/
+*.pck
+*.apk
+*.aab
+*.ipa
+
+# 3D / Blender backup files
+*.blend1
+*.blend2
+
+# Logs, temp, IDE, and OS clutter
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

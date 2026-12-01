@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dcx4aa7trkugu" path="res://world.gd" id="1_world"]
 [ext_resource type="Script" uid="uid://b6q7q8aq881ln" path="res://player.gd" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://407cngjsq3ye" path="res://Male.glb" id="3_male"]
+[ext_resource type="PackedScene" uid="uid://dlfdpone3fiwq" path="res://Thompson.glb" id="4_thompson"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.22, 0.44, 0.72, 1)
@@ -50,27 +52,33 @@ outer_radius = 16.08
 ring_segments = 8
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.42
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_cam"]
+radius = 0.18
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gun_body"]
-albedo_color = Color(0.15, 0.17, 0.2, 1)
-metallic = 0.45
-roughness = 0.35
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fps_skin"]
+albedo_color = Color(0.539, 0.309, 0.238, 1)
+roughness = 0.75
 
-[sub_resource type="BoxMesh" id="BoxMesh_gun_body"]
-material = SubResource("StandardMaterial3D_gun_body")
-size = Vector3(0.09, 0.11, 0.46)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fps_sleeve"]
+albedo_color = Color(0.151, 0.406, 0.797, 1)
+roughness = 0.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gun_sight"]
-albedo_color = Color(0.2, 0.9, 1, 1)
-emission_enabled = true
-emission = Color(0.2, 0.85, 1, 1)
-emission_energy_multiplier = 0.6
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fps_forearm"]
+material = SubResource("StandardMaterial3D_fps_skin")
+radius = 0.036
+height = 0.28
 
-[sub_resource type="BoxMesh" id="BoxMesh_gun_sight"]
-material = SubResource("StandardMaterial3D_gun_sight")
-size = Vector3(0.018, 0.024, 0.05)
+[sub_resource type="CylinderMesh" id="CylinderMesh_fps_cuff"]
+material = SubResource("StandardMaterial3D_fps_sleeve")
+top_radius = 0.043
+bottom_radius = 0.046
+height = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_fps_hand"]
+material = SubResource("StandardMaterial3D_fps_skin")
+size = Vector3(0.068, 0.055, 0.085)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.06, 0.08, 0.12, 0.78)
@@ -80,6 +88,14 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="Animation" id="Animation_tlwt5"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aqk2v"]
+_data = {
+&"new_animation": SubResource("Animation_tlwt5")
+}
 
 [node name="World" type="Node3D" unique_id=850570970]
 script = ExtResource("1_world")
@@ -144,25 +160,58 @@ script = ExtResource("2_player")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=645388257]
 shape = SubResource("CapsuleShape3D_player")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1434175477]
-mesh = SubResource("CapsuleMesh_player")
+[node name="CharacterPivot" type="Node3D" parent="Player" unique_id=1434175477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=400119848]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+[node name="MaleModel" parent="Player/CharacterPivot" unique_id=1434175478 instance=ExtResource("3_male")]
+transform = Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, 0, 0, 0)
+
+[node name="HeadPivot" type="Node3D" parent="Player" unique_id=400119847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player/HeadPivot" unique_id=400119846]
+shape = SubResource("SphereShape3D_cam")
+spring_length = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/HeadPivot/SpringArm3D" unique_id=400119848]
 fov = 80.0
 
-[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=613788784]
-target_position = Vector3(0, 0, -65)
+[node name="RayCast3D" type="RayCast3D" parent="Player/HeadPivot/SpringArm3D/Camera3D" unique_id=613788784]
+target_position = Vector3(0, 0, -75)
 
-[node name="Gun" type="Node3D" parent="Player/Camera3D" unique_id=1967480658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.21, -0.42)
+[node name="Gun" type="Node3D" parent="Player/HeadPivot/SpringArm3D/Camera3D" unique_id=1967480658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.22, -0.36)
 
-[node name="GunBody" type="MeshInstance3D" parent="Player/Camera3D/Gun" unique_id=197012466]
-mesh = SubResource("BoxMesh_gun_body")
+[node name="ThompsonModel" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun" unique_id=197012466 instance=ExtResource("4_thompson")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
-[node name="FrontSight" type="MeshInstance3D" parent="Player/Camera3D/Gun" unique_id=1500853660]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, -0.19)
-mesh = SubResource("BoxMesh_gun_sight")
+[node name="FirstPersonHands" type="Node3D" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun" unique_id=197012467]
+
+[node name="RightHand" type="MeshInstance3D" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun/FirstPersonHands" unique_id=197012468]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, -0.02, 0.018)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_fps_hand")
+
+[node name="RightForearm" type="MeshInstance3D" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun/FirstPersonHands" unique_id=197012469]
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_fps_forearm")
+
+[node name="RightCuff" type="MeshInstance3D" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun/FirstPersonHands" unique_id=197012470]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_fps_cuff")
+
+[node name="LeftHand" type="MeshInstance3D" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun/FirstPersonHands" unique_id=197012471]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, -0.008, 0.048, -0.225)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_fps_hand")
+
+[node name="LeftForearm" type="MeshInstance3D" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun/FirstPersonHands" unique_id=197012472]
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_fps_forearm")
+
+[node name="LeftCuff" type="MeshInstance3D" parent="Player/HeadPivot/SpringArm3D/Camera3D/Gun/FirstPersonHands" unique_id=197012473]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_fps_cuff")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1352709858]
 
@@ -307,9 +356,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -320.0
+offset_left = -380.0
 offset_top = -36.0
-offset_right = 320.0
+offset_right = 380.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -317,5 +366,8 @@ theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.85)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 14
-text = "WASD: Move   |   Space: Jump   |   Left Click: Shoot   |   R: Reset Stats   |   Esc: Unlock Mouse"
+text = "WASD: Move   |   Space: Jump   |   Left Click: Shoot   |   V: Switch View (1P/3P)   |   R: Reset Stats   |   Esc: Unlock Mouse"
 horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=151157028]
+libraries/ = SubResource("AnimationLibrary_aqk2v")
