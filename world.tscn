@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://bgmh2aquag538"]
+
+[ext_resource type="Script" uid="uid://dcx4aa7trkugu" path="res://world.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://b6q7q8aq881ln" path="res://player.gd" id="2_player"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.22, 0.44, 0.72, 1)
+sky_horizon_color = Color(0.62, 0.74, 0.86, 1)
+ground_bottom_color = Color(0.12, 0.14, 0.18, 1)
+ground_horizon_color = Color(0.45, 0.52, 0.6, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.16, 0.19, 0.23, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.25, 0.29, 0.35, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+albedo_color = Color(0.24, 0.48, 0.68, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pad"]
+material = SubResource("StandardMaterial3D_accent")
+top_radius = 2.6
+bottom_radius = 2.6
+height = 0.03
+radial_segments = 48
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring_inner"]
+material = SubResource("StandardMaterial3D_accent")
+inner_radius = 9.92
+outer_radius = 10.08
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring_outer"]
+material = SubResource("StandardMaterial3D_accent")
+inner_radius = 15.92
+outer_radius = 16.08
+ring_segments = 8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gun_body"]
+albedo_color = Color(0.15, 0.17, 0.2, 1)
+metallic = 0.45
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_gun_body"]
+material = SubResource("StandardMaterial3D_gun_body")
+size = Vector3(0.09, 0.11, 0.46)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gun_sight"]
+albedo_color = Color(0.2, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.85, 1, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_gun_sight"]
+material = SubResource("StandardMaterial3D_gun_sight")
+size = Vector3(0.018, 0.024, 0.05)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.08, 0.12, 0.78)
+border_width_left = 3
+border_color = Color(0.28, 0.72, 0.98, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="World" type="Node3D" unique_id=850570970]
+script = ExtResource("1_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=5229763]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1054757268]
+transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.7071068, -0.5, -0.61237246, 0.61237246, -7.107666, 10.4762945, 6.8313637)
+shadow_enabled = true
+
+[node name="Arena" type="Node3D" parent="." unique_id=1530729976]
+
+[node name="Floor" type="CSGBox3D" parent="Arena" unique_id=1560945564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(42, 1, 42)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="WallNorth" type="CSGBox3D" parent="Arena" unique_id=2008286989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -20.75)
+use_collision = true
+size = Vector3(42, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallSouth" type="CSGBox3D" parent="Arena" unique_id=422599011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 20.75)
+use_collision = true
+size = Vector3(42, 3.5, 0.5)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallEast" type="CSGBox3D" parent="Arena" unique_id=557137673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.75, 1.75, 0)
+use_collision = true
+size = Vector3(0.5, 3.5, 41)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallWest" type="CSGBox3D" parent="Arena" unique_id=926257863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.75, 1.75, 0)
+use_collision = true
+size = Vector3(0.5, 3.5, 41)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="CenterPad" type="MeshInstance3D" parent="Arena" unique_id=2039899955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("CylinderMesh_pad")
+
+[node name="DistanceRing10m" type="MeshInstance3D" parent="Arena" unique_id=1080673416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("TorusMesh_ring_inner")
+
+[node name="DistanceRing16m" type="MeshInstance3D" parent="Arena" unique_id=610684608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("TorusMesh_ring_outer")
+
+[node name="Targets" type="Node3D" parent="." unique_id=2137178538]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=944172311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=645388257]
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1434175477]
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=400119848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+fov = 80.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=613788784]
+target_position = Vector3(0, 0, -65)
+
+[node name="Gun" type="Node3D" parent="Player/Camera3D" unique_id=1967480658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.21, -0.42)
+
+[node name="GunBody" type="MeshInstance3D" parent="Player/Camera3D/Gun" unique_id=197012466]
+mesh = SubResource("BoxMesh_gun_body")
+
+[node name="FrontSight" type="MeshInstance3D" parent="Player/Camera3D/Gun" unique_id=1500853660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, -0.19)
+mesh = SubResource("BoxMesh_gun_sight")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1352709858]
+
+[node name="StatsPanel" type="PanelContainer" parent="HUD" unique_id=1274573981]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 148.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUD/StatsPanel" unique_id=1685787267]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/StatsPanel/Margin" unique_id=1502292180]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ScoreLabel" type="Label" parent="HUD/StatsPanel/Margin/VBox" unique_id=2044335081]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "SCORE: 0"
+
+[node name="HitsLabel" type="Label" parent="HUD/StatsPanel/Margin/VBox" unique_id=1145368015]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "HITS: 0 / 0"
+
+[node name="AccuracyLabel" type="Label" parent="HUD/StatsPanel/Margin/VBox" unique_id=2131746035]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "ACCURACY: 0%"
+
+[node name="BullseyeLabel" type="Label" parent="HUD/StatsPanel/Margin/VBox" unique_id=1794501545]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_font_sizes/font_size = 15
+text = "BULLSEYES: 0"
+
+[node name="CrosshairCenter" type="CenterContainer" parent="HUD" unique_id=1433514070]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairRoot" type="Control" parent="HUD/CrosshairCenter" unique_id=1398212927]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CenterDot" type="ColorRect" parent="HUD/CrosshairCenter/CrosshairRoot" unique_id=1729984587]
+layout_mode = 0
+offset_left = -1.5
+offset_top = -1.5
+offset_right = 1.5
+offset_bottom = 1.5
+mouse_filter = 2
+
+[node name="TopTick" type="ColorRect" parent="HUD/CrosshairCenter/CrosshairRoot" unique_id=1046160421]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -11.0
+offset_right = 1.0
+offset_bottom = -4.0
+mouse_filter = 2
+
+[node name="BottomTick" type="ColorRect" parent="HUD/CrosshairCenter/CrosshairRoot" unique_id=1030549602]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 4.0
+offset_right = 1.0
+offset_bottom = 11.0
+mouse_filter = 2
+
+[node name="LeftTick" type="ColorRect" parent="HUD/CrosshairCenter/CrosshairRoot" unique_id=840528522]
+layout_mode = 0
+offset_left = -11.0
+offset_top = -1.0
+offset_right = -4.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="RightTick" type="ColorRect" parent="HUD/CrosshairCenter/CrosshairRoot" unique_id=1029305145]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -1.0
+offset_right = 11.0
+offset_bottom = 1.0
+mouse_filter = 2
+
+[node name="HitPopupLabel" type="Label" parent="HUD" unique_id=1821447573]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = 22.0
+offset_right = 110.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "+100"
+horizontal_alignment = 1
+
+[node name="PausePrompt" type="Label" parent="HUD" unique_id=1890184549]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -65.0
+offset_right = 220.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Mouse Unlocked — Left Click to Aim"
+horizontal_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="HUD" unique_id=1733884124]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -36.0
+offset_right = 320.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "WASD: Move   |   Space: Jump   |   Left Click: Shoot   |   R: Reset Stats   |   Esc: Unlock Mouse"
+horizontal_alignment = 1

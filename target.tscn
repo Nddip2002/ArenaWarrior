@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://target.gd" id="1_target"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hit"]
+height = 0.12
+radius = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_outer"]
+albedo_color = Color(0.9, 0.18, 0.22, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_outer"]
+material = SubResource("StandardMaterial3D_outer")
+top_radius = 0.65
+bottom_radius = 0.65
+height = 0.08
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mid"]
+albedo_color = Color(0.96, 0.97, 0.99, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mid"]
+material = SubResource("StandardMaterial3D_mid")
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.092
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bullseye"]
+albedo_color = Color(1, 0.82, 0.12, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.95, 0.65, 0.05, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bullseye"]
+material = SubResource("StandardMaterial3D_bullseye")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.105
+radial_segments = 24
+
+[node name="Target" type="AnimatableBody3D"]
+script = ExtResource("1_target")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+shape = SubResource("CylinderShape3D_hit")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="OuterRing" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("CylinderMesh_outer")
+
+[node name="MiddleRing" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("CylinderMesh_mid")
+
+[node name="Bullseye" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("CylinderMesh_bullseye")
