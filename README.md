@@ -2,6 +2,8 @@
 
 A fast, lightweight **3D First-Person 360° Target Shooter** built with **Godot Engine 4.7** (Forward+ renderer & Jolt Physics).
 
+![ArenaWarrior Gameplay](ArenaWarrior.png)
+
 ## Features
 
 - **360° Arena Spawner** — Keeps 6 non-overlapping targets active around the arena at varying distances and heights, automatically respawning replacements as you clear them.
